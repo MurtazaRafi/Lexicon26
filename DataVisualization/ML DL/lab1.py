@@ -81,12 +81,12 @@ print(prices)
 
 # 11. Challange
 
-X = [[df['area_m2'], df['distance_center_km']]]
-
+X = df[['area_m2', 'distance_center_km']]
+y = df['price_kr']
 model.fit(X, y)
 
 X_new = [[70, 1]]
 
-print(model.predict)
+print(model.predict(X_new))
 
 # TODO Kolla vfr fel ??? ? ? ?? error ???? 
