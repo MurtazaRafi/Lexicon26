@@ -88,5 +88,3 @@ model.fit(X, y)
 X_new = [[70, 1]]
 
 print(model.predict(X_new))
-
-# TODO Kolla vfr fel ??? ? ? ?? error ???? 
