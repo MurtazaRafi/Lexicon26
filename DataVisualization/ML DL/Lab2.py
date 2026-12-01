@@ -1,7 +1,8 @@
 from pathlib import Path
 import pandas as pd
-from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier, export_text
 DATA = Path(__file__).parent
 apartments = pd.read_csv(DATA / "apartments.csv")
 churn = pd.read_csv(DATA / "churn.csv")
@@ -51,3 +52,32 @@ print(price)
 
 # ex 6
 
+print(churn['churned'].value_counts())
+
+# ex 8
+
+yc = churn['churned']
+Xc = churn.drop(columns=['customer_id', 'churned'])
+
+Xc_train, Xc_test, yc_train, yc_test = train_test_split(Xc, yc, test_size=0.2, random_state=42, stratify=yc)
+
+model2 = LogisticRegression(max_iter=1000)
+
+model2.fit(Xc_train, yc_train)
+
+print(model2.score(Xc_test[: 5], yc_test[: 5]))
+
+print(model2.predict_proba(Xc_test[: 5]))
+
+# ex 9
+
+model3 = DecisionTreeClassifier(max_depth=3, random_state=42)
+
+model3.fit(Xc_train, yc_train,)
+
+print(model3.score(Xc_test, yc_test))
+
+
+# 10
+
+print(export_text(model3, feature_names=list(Xc.columns)))
