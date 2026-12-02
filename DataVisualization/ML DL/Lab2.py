@@ -1,7 +1,9 @@
 from pathlib import Path
 import pandas as pd
+from sklearn.cluster import KMeans
 from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier, export_text
 DATA = Path(__file__).parent
 apartments = pd.read_csv(DATA / "apartments.csv")
@@ -81,3 +83,24 @@ print(model3.score(Xc_test, yc_test))
 # 10
 
 print(export_text(model3, feature_names=list(Xc.columns)))
+
+
+# 11
+
+
+print(churn.columns)
+
+orders = churn[['orders_last_year', 'avg_order_value']]
+
+scaler = StandardScaler()
+
+orders_scaled = scaler.fit_transform(orders)
+
+model4 = KMeans(n_clusters=3, n_init=10, random_state=42)
+model4.fit(orders_scaled)
+
+# print(model4.labels_)
+
+churn['group'] = model4.labels_
+
+print(churn['group'].value_counts())
